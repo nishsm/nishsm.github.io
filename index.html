@@ -135,7 +135,13 @@ section h2 { font: 800 clamp(32px, 5vw, 46px)/1.05 var(--display); letter-spacin
 .proj .badge { position: absolute; top: 18px; right: 18px; font: 600 12px/1 var(--body); padding: 6px 9px; border-radius: 999px; background: var(--sun); color: #15171c; transform: rotate(3deg); }
 .proj.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 26px; align-items: center; }
 .proj.wide .txt { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.proj .shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #f6f5f1; }
+.proj .shotlink { display: block; min-width: 0; text-decoration: none; }
+.proj.feature { border: 2px solid var(--fg); box-shadow: 6px 6px 0 var(--tomato); }
+.proj .nums { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: auto; padding-top: 14px; border-top: 2px dotted var(--line); font-size: 15px; }
+.proj .nums b { font: 800 22px/1 var(--display); color: var(--blue); margin-right: 6px; }
 @media (max-width: 760px) { .projects, .proj.wide { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .proj.feature .kind { padding-right: 128px; } }
 
 /* roofline widget */
 .chart { min-width: 0; }
@@ -198,14 +204,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="wrap hero">
       <p class="hello"><span class="wave" aria-hidden="true">👋</span> hi, I'm</p>
       <h1>Nishanth Madthila. I build AI that <span class="hl">actually ships.</span></h1>
-      <p class="lede">AI/ML engineer. I've built agent platforms used by 200+ people at a major bank, computer vision for sports startups, and tools for understanding LLM inference. Finishing my MS at Carnegie Mellon in December 2026.</p>
+      <p class="lede">AI/ML engineer. I've built agent platforms used by 200+ people at a major bank, computer vision for sports startups and industrial drawings, and tools for understanding LLM inference. Finishing my MS at Carnegie Mellon in December 2026.</p>
       <div class="cta">
         <a class="btn" href="#contact">Get in touch</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/nishanthsm01/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn ghost" href="https://github.com/nishsm" target="_blank" rel="noopener">GitHub</a>
       </div>
       <div class="stickers" aria-label="Quick facts">
-        <span class="sticker s1">Open to FDE &amp; applied AI roles</span>
+        <span class="sticker s1">Open to ML, applied AI &amp; FDE roles</span>
         <span class="sticker s2">CMU MS · Dec 2026</span>
         <span class="sticker s3">Cooper Fellow</span>
         <span class="sticker s4">IEEE published</span>
@@ -287,12 +293,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <p class="kicker">Projects &amp; research</p>
       <h2>Things I built because I was curious</h2>
       <div class="projects">
+        <article class="proj wide feature">
+          <span class="badge">new · live demo</span>
+          <div class="txt">
+            <span class="kind">Industrial computer vision · open source</span>
+            <h3>PIDScout</h3>
+            <p>Reads piping and instrumentation diagrams (P&amp;IDs), the blueprints of every plant, and counts every valve, instrument and fitting into a parts list. The takeoff an estimator does by hand before a bid, in seconds.</p>
+            <p class="more">A YOLO11n model finds 32 symbol types on overlapping tiles of the sheet, merges them back together, and flags low-confidence items for a human check. Runs in your browser, or as a FastAPI service in Docker.</p>
+            <div class="nums"><span><b>99.7%</b>of symbols found on unseen drawings</span><span><b>98.6%</b>mAP@50</span></div>
+            <div class="go"><a href="/pidscout/">Try the live demo ↗</a><a class="more" href="https://github.com/nishsm/pidscout" target="_blank" rel="noopener">Code ↗</a></div>
+          </div>
+          <a class="shotlink" href="/pidscout/" aria-label="Open the PIDScout live demo"><img class="shot" src="assets/pidscout-demo.gif" width="1440" height="917" alt="PIDScout sweeping a P&amp;ID drawing tile by tile, boxing each symbol in red and filling a parts list." loading="lazy"></a>
+        </article>
         <article class="proj">
           <span class="kind">Open source · computer vision</span>
           <h3>SwingTrace</h3>
           <p>Tracks a golf club through a swing from ordinary video, recovering the club head from the shaft when it blurs out.</p>
-          <p class="num"><b>93%</b>of frames tracked on unseen videos</p>
-          <div class="go more"><a href="https://github.com/nishsm" target="_blank" rel="noopener">Code ↗</a><a href="https://huggingface.co/nishsm" target="_blank" rel="noopener">Model ↗</a></div>
+          <div class="nums"><span><b id="stDl">~1K</b>downloads in under 3 months</span><span><b>93%</b>of frames tracked on unseen videos</span></div>
+          <div class="go more"><a href="https://github.com/nishsm/golf-club-detection-swingtrace" target="_blank" rel="noopener">Code ↗</a><a href="https://huggingface.co/nishsm/swingtrace" target="_blank" rel="noopener">Model ↗</a></div>
         </article>
         <article class="proj">
           <span class="badge">in progress</span>
@@ -349,7 +367,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div>
           <p>I studied computer science at PES University in Bangalore and joined a sports-tech startup as an intern. I left as a founding engineer leading a team. Now I'm at Carnegie Mellon as a Cooper Fellow.</p>
           <p class="more">The pattern in my work: I go sit with the people who'll use the thing before I build it, I don't trust a metric until it holds on real data, and I try to build the version that makes the next problem easier.</p>
-          <p>I'm looking for <b>forward deployed and applied AI roles</b> where building and talking to customers are the same job.</p>
+          <p>I'm looking for <b>ML engineering, applied AI and forward deployed roles</b>, ideally where building models and working with the people who use them are the same job.</p>
         </div>
         <aside class="offhours">
           <h3>Off hours</h3>
@@ -365,7 +383,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
     <section id="contact" class="wrap contact">
       <h2>Let's talk.</h2>
-      <p>Hiring for agents, computer vision or applied AI? I'd love to hear about it.</p>
+      <p>Hiring for ML, computer vision, agents or applied AI? I'd love to hear about it.</p>
       <div class="mail">
         <code id="email">nishanthsm01@gmail.com</code>
         <button class="btn small" id="copyBtn" type="button">Copy email</button>
@@ -461,6 +479,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); } catch (e) {}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   draw(); update();
+
+  // live SwingTrace download count from the Hugging Face API; keeps the static "~1K" if the request fails
+  try {
+    fetch('https://huggingface.co/api/models/nishsm/swingtrace?expand[]=downloadsAllTime')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var n = j && j.downloadsAllTime;
+        if (typeof n === 'number' && n > 0) document.getElementById('stDl').textContent = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : String(n);
+      }).catch(function () {});
+  } catch (e) {}
 })();
 </script>
 </body>
